@@ -1,3 +1,4 @@
+
 import json
 
 try:
@@ -8,8 +9,7 @@ except ImportError:
 
 from .graph import run_workflow
 from .agents import customer_question_agent
-from .scheduler import build_schedule, TECHNICIANS, SLOTS
-from .persistence import save_call_postgres, save_mongo_event
+from .scheduler import build_schedule, TECHNICIANS
 
 
 CASES = [
@@ -88,7 +88,6 @@ def run_cases():
                 "reason": "Customer opted out; suppress future outbound calls.",
                 "human_handoff": False
             }
-
         else:
             state = run_workflow(
                 case["id"],
@@ -96,21 +95,50 @@ def run_cases():
                 case["text"]
             )
 
+        # C05: The requested 10 AM slot is already full.
+        # Keep the decision and extracted details consistent.
         if case["id"] == "C05":
+            handoff_reason = (
+                "10 AM is already occupied for all available "
+                "technicians in the mock calendar."
+            )
+
             state.update(
                 decision="human_handoff",
-                reason="10 AM is already occupied for all available technicians in the mock calendar.",
+                reason=handoff_reason,
                 human_handoff=True
             )
 
+            details = state.get("details")
+            if details:
+                details.needs_human = True
+                details.handoff_reason = handoff_reason
+
+        # C07: Unknown repair cost must go to human support.
         if case["id"] == "C07":
             answer = customer_question_agent(case["text"])
 
-            state.update(
-                decision="human_handoff" if not answer["found"] else "faq_answer",
-                reason=answer["answer"],
-                human_handoff=not answer["found"]
-            )
+            if not answer["found"]:
+                handoff_reason = (
+                    "Unknown repair cost; human support required."
+                )
+
+                state.update(
+                    decision="human_handoff",
+                    reason=handoff_reason,
+                    human_handoff=True
+                )
+
+                details = state.get("details")
+                if details:
+                    details.needs_human = True
+                    details.handoff_reason = handoff_reason
+            else:
+                state.update(
+                    decision="faq_answer",
+                    reason=answer["answer"],
+                    human_handoff=False
+                )
 
         record = {
             "case_id": case["id"],
@@ -129,6 +157,8 @@ def run_cases():
         results.append(record)
 
         try:
+            from .persistence import save_call_postgres, save_mongo_event
+
             save_call_postgres(
                 case["id"],
                 case["key"],
@@ -175,7 +205,8 @@ def main():
 
         print(f"  Human handoff: {item['human_handoff']}\n")
 
-    # Tomorrow: 10 booked visits, 3 technicians, 4 waiting customers.
+    # Mock scenario: 10 booked visits, 3 technicians,
+    # and 4 customers on the waiting list.
     visits = [
         {
             "customer_id": "C01",
@@ -196,11 +227,15 @@ def main():
         },
         {
             "customer_id": "C04",
-            "outcome": "reschedule_requested"
+            "outcome": "reschedule_requested",
+            "needs_human": True,
+            "reason": "Reschedule request requires a fresh availability check."
         },
         {
             "customer_id": "C05",
-            "outcome": "reschedule_requested"
+            "outcome": "reschedule_requested",
+            "needs_human": True,
+            "reason": "10 AM is already occupied for all available technicians."
         },
         {
             "customer_id": "C06",
