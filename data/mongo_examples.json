@@ -1,0 +1,4 @@
+{
+ "sample_document":{"customer_id":"C06","visit_id":"V06","call_id":"MOCK-CALL-006","transcript":[{"speaker":"customer","text":"There is a burning smell from the washing machine."}],"extracted":{"appliance_problem":"burning smell from washing machine","urgency":"urgent","needs_human":true},"decision":{"status":"human_handoff","reason":"Potential safety issue: burning smell."}},
+ "human_handoff_query":{"decision.status":"human_handoff"}
+}

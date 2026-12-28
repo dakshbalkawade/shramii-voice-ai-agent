@@ -1,0 +1,97 @@
+{
+  "tomorrow_booked_visits": [
+    {
+      "visit_id": "V01",
+      "customer_id": "C01",
+      "status": "booked"
+    },
+    {
+      "visit_id": "V02",
+      "customer_id": "C02",
+      "status": "booked"
+    },
+    {
+      "visit_id": "V03",
+      "customer_id": "C03",
+      "status": "booked"
+    },
+    {
+      "visit_id": "V04",
+      "customer_id": "C04",
+      "status": "booked"
+    },
+    {
+      "visit_id": "V05",
+      "customer_id": "C05",
+      "status": "booked"
+    },
+    {
+      "visit_id": "V06",
+      "customer_id": "C06",
+      "status": "booked"
+    },
+    {
+      "visit_id": "V07",
+      "customer_id": "C07",
+      "status": "booked"
+    },
+    {
+      "visit_id": "V08",
+      "customer_id": "C08",
+      "status": "booked"
+    },
+    {
+      "visit_id": "V09",
+      "customer_id": "C09",
+      "status": "booked"
+    },
+    {
+      "visit_id": "V10",
+      "customer_id": "C10",
+      "status": "booked"
+    }
+  ],
+  "technicians": [
+    {
+      "technician_id": "TECH-01",
+      "name": "Mock Technician 1"
+    },
+    {
+      "technician_id": "TECH-02",
+      "name": "Mock Technician 2"
+    },
+    {
+      "technician_id": "TECH-03",
+      "name": "Mock Technician 3"
+    }
+  ],
+  "waiting_list": [
+    {
+      "customer_id": "W01"
+    },
+    {
+      "customer_id": "W02"
+    },
+    {
+      "customer_id": "W03"
+    },
+    {
+      "customer_id": "W04"
+    }
+  ],
+  "preoccupied_slots": [
+    {
+      "technician_id": "TECH-01",
+      "slot": "09:00-11:00"
+    },
+    {
+      "technician_id": "TECH-02",
+      "slot": "09:00-11:00"
+    },
+    {
+      "technician_id": "TECH-03",
+      "slot": "09:00-11:00"
+    }
+  ],
+  "note": "Synthetic data only."
+}

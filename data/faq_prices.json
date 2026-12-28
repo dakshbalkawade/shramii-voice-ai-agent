@@ -1,0 +1,8 @@
+{
+ "entries": [
+  {"id":"faq_appointment","question":"When will the technician visit?","keywords":["appointment","visit","technician","time","schedule","बुकिंग","समय"],"answer":"Your technician visit is scheduled for the date and time confirmed by the service team. If availability changes, the team will contact you."},
+  {"id":"faq_warranty","question":"Is the repair covered by warranty?","keywords":["warranty","guarantee","invoice","serial","गारंटी"],"answer":"Warranty coverage depends on the appliance and purchase record. Support must verify the serial number and invoice before confirming coverage."},
+  {"id":"price_diagnostic","question":"What is the diagnostic visit fee?","keywords":["diagnostic","inspection fee","visit fee","जांच शुल्क"],"answer":"The mock price list specifies a diagnostic visit fee of ₹199. Labour and spare-part charges depend on inspection."},
+  {"id":"faq_payment","question":"How can I pay?","keywords":["payment","pay","cash","online","भुगतान"],"answer":"Payment is collected after the technician confirms the service and applicable charges. This is mock policy data for the assignment."}
+ ]
+}
